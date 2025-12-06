@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WikiBot AI Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-box"><i class="fa-solid fa-brain"></i></div>
+                <h1 class="brand-name">WikiBot</h1>
+            </div>
+
+            <div class="nav-menu">
+                <button class="nav-btn active" onclick="switchTab('pdf')">
+                    <div class="nav-icon"><i class="fa-regular fa-file-pdf"></i></div>
+                    <div class="nav-info">
+                        <span class="nav-title">Tài liệu PDF</span>
+                        <small>Tải file</small>
+                    </div>
+                </button>
+                
+                <button class="nav-btn" onclick="switchTab('manual')">
+                    <div class="nav-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="nav-info">
+                        <span class="nav-title">Nhập thủ công</span>
+                        <small>Thêm text</small>
+                    </div>
+                </button>
+            </div>
+
+            <div class="sidebar-content">
+                <div id="tab-pdf" class="tab-pane active">
+                    <div class="upload-area">
+                        <input type="file" id="pdfFile" accept=".pdf" hidden>
+                        <label for="pdfFile" class="upload-label">
+                            <div class="icon-circle"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                            <span id="fileName">Chọn file PDF...</span>
+                        </label>
+                    </div>
+                    <button class="btn btn-primary w-100 mt-3" onclick="uploadPDF()">
+                        <i class="fa-solid fa-bolt"></i> Phân tích ngay
+                    </button>
+                </div>
+
+                <div id="tab-manual" class="tab-pane">
+                    <label class="form-label">Tiêu đề</label>
+                    <input type="text" id="manualHeading" class="form-control" placeholder="Ví dụ: Học phí...">
+                    
+                    <label class="form-label mt-2">Nội dung</label>
+                    <textarea id="manualContent" class="form-control" rows="6" placeholder="Nhập nội dung chi tiết..."></textarea>
+                    
+                    <button class="btn btn-secondary w-100 mt-3" onclick="updateManual()">
+                        <i class="fa-solid fa-floppy-disk"></i> Lưu dữ liệu
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="data-header">
+                    <i class="fa-solid fa-database"></i> Dữ liệu bộ nhớ
+                </div>
+                <div class="file-list-wrapper">
+                    <ul id="fileList">
+                        <li class="empty-state">Trống</li>
+                    </ul>
+                </div>
+                <button class="btn btn-danger w-100 mt-2" onclick="clearMemory()">
+                    <i class="fa-solid fa-trash-can"></i> Xóa toàn bộ
+                </button>
+            </div>
+        </aside>
+
+        <main class="chat-wrapper">
+            <header class="top-bar">
+                <div class="page-info">
+                    <h2>Trợ lý học vụ AI</h2>
+                    <p>Hỏi đáp thông minh & Chính xác</p>
+                </div>
+                <div class="status-pill">
+                    <span class="pulse-dot"></span> <span id="statusText">Sẵn sàng</span>
+                </div>
+            </header>
+
+            <div class="messages-area" id="chatBox">
+                <div class="msg bot intro">
+                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="bubble">
+                        Xin chào! 👋 <br>
+                        Tôi đã sẵn sàng. Bạn có thể hỏi về tài liệu PDF hoặc dữ liệu bạn vừa nhập.
+                    </div>
+                </div>
+            </div>
+
+            <div class="rerank-drawer collapsed" id="refDrawer">
+                <div class="drawer-header" onclick="toggleRef()">
+                    <span><i class="fa-solid fa-chart-pie"></i> Nguồn tham khảo (Rerank)</span>
+                    <i class="fa-solid fa-chevron-up" id="refIcon"></i>
+                </div>
+                <div class="drawer-body" id="refContent">
+                    <div class="empty-ref">Chưa có thông tin tìm kiếm.</div>
+                </div>
+            </div>
+
+            <div class="input-zone">
+                <div class="input-group">
+                    <input type="text" id="queryInput" placeholder="Nhập câu hỏi của bạn tại đây..." autocomplete="off" onkeypress="handleEnter(event)">
+                    <button id="sendBtn" onclick="sendMessage()">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast">Thông báo</div>
+    
+    <div id="imgModal" class="modal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+        <div id="modalCaption"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

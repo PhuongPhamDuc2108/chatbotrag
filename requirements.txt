@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+transformers==4.40.1
+safetensors
+accelerate
+hf_xet
+gradio
+PyMuPDF
+Pillow
+qdrant-client
+google-generativeai
+PyPDF2
+decord
